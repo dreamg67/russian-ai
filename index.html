@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -308,10 +309,8 @@ document.getElementById('message').focus({preventScroll:true});
 }
 }
 
-/* LECTURE VOCALE */
+/* LECTURE VOCALE : RUSSE UNIQUEMENT */
 
-let speechQueue = [];
-let speechIndex = 0;
 let speechVoices = [];
 
 function loadVoices(){
@@ -325,59 +324,47 @@ window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
 function speak(text){
-if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+if(!('speechSynthesis' in window)){
 alert("La lecture vocale n'est pas disponible dans ce navigateur.");
 return;
 }
 
 if(!text || !text.trim()){
-alert('Aucun texte à lire.');
+alert("Aucun texte à lire.");
+return;
+}
+
+// Extraire uniquement les passages en alphabet cyrillique
+const russianParts = text.match(/[А-Яа-яЁё]+(?:[\s-]+[А-Яа-яЁё]+)*/g);
+
+if(!russianParts || russianParts.length === 0){
+alert("Aucun passage en russe à prononcer dans cette réponse.");
 return;
 }
 
 const synth = window.speechSynthesis;
 synth.cancel();
 
-speechQueue = text.match(/[\u0400-\u04FF]+|[^\u0400-\u04FF]+/g) || [];
-speechIndex = 0;
-
-if(!speechQueue.length) return;
-
 loadVoices();
-synth.resume();
-playNextSpeech();
-}
 
-function playNextSpeech(){
-if(speechIndex >= speechQueue.length) return;
+const russianText = russianParts.join('. ');
+const utterance = new SpeechSynthesisUtterance(russianText);
 
-const part = speechQueue[speechIndex];
-const isRussian = /[\u0400-\u04FF]/.test(part);
-const lang = isRussian ? 'ru-RU' : 'fr-FR';
-
-const utterance = new SpeechSynthesisUtterance(part);
-utterance.lang = lang;
-utterance.rate = isRussian ? 0.82 : 0.92;
+utterance.lang = 'ru-RU';
+utterance.rate = 0.82;
 utterance.pitch = 1;
 utterance.volume = 1;
 
-const voice = speechVoices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())
-|| speechVoices.find(v=>v.lang.toLowerCase().startsWith(isRussian?'ru':'fr'));
+const russianVoice = speechVoices.find(
+v => v.lang.toLowerCase().startsWith('ru')
+);
 
-if(voice) utterance.voice = voice;
+if(russianVoice){
+utterance.voice = russianVoice;
+}
 
-utterance.onend = ()=>{
-speechIndex++;
-playNextSpeech();
-};
-
-utterance.onerror = (event)=>{
-console.warn('Erreur de lecture vocale :',event.error);
-speechIndex++;
-playNextSpeech();
-};
-
-window.speechSynthesis.speak(utterance);
+synth.resume();
+synth.speak(utterance);
 }
 
 function speakLast(){
@@ -503,7 +490,7 @@ addBubble('teacher',reply);
 state.xp += 1;
 persist();
 
-/* Lecture automatique de la réponse */
+/* Lecture automatique : uniquement les passages russes */
 speak(reply);
 }
 
