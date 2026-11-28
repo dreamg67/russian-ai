@@ -29,55 +29,77 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));refreshUI
 function refreshUI(){const $=id=>document.getElementById(id);$('xp').textContent=state.xp;$('wordsCount').textContent=state.vocabulary.length;$('errorsCount').textContent=state.errors.length;$('levelPill').textContent='Niveau '+state.profile.level;$('homeSummary').textContent=`${state.lessonsDone} leçon(s) terminée(s) · ${state.messages.length} messages conservés · objectif : ${state.profile.goal}.`;$('memChats').textContent=state.messages.length;$('memWords').textContent=state.vocabulary.length;$('memErrors').textContent=state.errors.length;$('profileText').textContent=`Niveau actuel : ${state.profile.level}. Objectif : ${state.profile.goal}. Rythme : ${state.profile.minutesPerDay} minutes par jour. Méthode : ${state.profile.style}.`;$('reviewSummary').textContent=state.errors.length?`${state.errors.length} difficulté(s) mémorisée(s), issues de tes réponses.`:'Aucune erreur enregistrée pour le moment.';renderVocab();renderChat()}
 function show(page){['home','tutor','lessons','vocab','memory'].forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==page));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='tutor')setTimeout(()=>document.getElementById('message').focus({preventScroll:true}),100)}
 
+
 function speak(text) {
   if (!("speechSynthesis" in window)) {
-    alert("La lecture vocale n'est pas disponible sur cet appareil.");
+    alert("La lecture vocale n'est pas disponible sur cet iPhone.");
     return;
   }
 
-  const synth = window.speechSynthesis;
-  synth.cancel();
-
-  const voices = synth.getVoices();
-
-  // Sépare les passages russes et français
-  const parts = text.split(/([\u0400-\u04FF]+)/).filter(Boolean);
-
-  if (!parts.length) {
+  if (!text || !text.trim()) {
     alert("Aucun texte à lire.");
     return;
   }
 
-  parts.forEach(part => {
+  const synth = window.speechSynthesis;
+
+  // Arrête toute lecture précédente
+  synth.cancel();
+
+  // Récupère les voix disponibles sur l'iPhone
+  const voices = synth.getVoices();
+
+  // Sépare les passages russes et français
+  const parts = text.match(/[\u0400-\u04FF]+|[^\u0400-\u04FF]+/g);
+
+  if (!parts || !parts.length) return;
+
+  let index = 0;
+
+  function playNext() {
+    if (index >= parts.length) return;
+
+    const part = parts[index];
     const isRussian = /[\u0400-\u04FF]/.test(part);
 
     const utterance = new SpeechSynthesisUtterance(part);
 
     utterance.lang = isRussian ? "ru-RU" : "fr-FR";
-    utterance.rate = 0.85;
-    utterance.volume = 1;
+    utterance.rate = 0.82;
     utterance.pitch = 1;
+    utterance.volume = 1;
 
-    const language = isRussian ? "ru" : "fr";
+    const wantedLang = isRussian ? "ru" : "fr";
 
     const voice = voices.find(v =>
-      v.lang.toLowerCase() === utterance.lang.toLowerCase()
+      v.lang.toLowerCase() === (isRussian ? "ru-ru" : "fr-fr")
     ) || voices.find(v =>
-      v.lang.toLowerCase().startsWith(language)
+      v.lang.toLowerCase().startsWith(wantedLang)
     );
 
     if (voice) {
       utterance.voice = voice;
     }
 
+    utterance.onend = function() {
+      index++;
+      playNext();
+    };
+
     utterance.onerror = function(event) {
-      console.error("Erreur vocale :", event.error);
+      console.error("Erreur de lecture vocale :", event.error);
+      index++;
+      playNext();
     };
 
     synth.speak(utterance);
-  });
+  }
 
+  // Relance le moteur vocal iOS
   synth.resume();
+
+  // Démarre la lecture
+  playNext();
 }
 
 function addBubble(role,text,save=true){const box=document.createElement('div');box.className='bubble '+(role==='user'?'user':'teacher');const who=document.createElement('small');who.textContent=role==='user'?'TOI':'PROFESSEUR';const body=document.createElement('div');body.textContent=text;box.append(who,body);document.getElementById('chatlog').append(box);document.getElementById('chatlog').scrollTop=999999;if(save){state.messages.push({role,text,at:new Date().toISOString()});if(state.messages.length>1000)state.messages=state.messages.slice(-1000);persist()}}
