@@ -28,7 +28,58 @@ let state=loadState();function loadState(){try{let x=JSON.parse(localStorage.get
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));refreshUI()}catch(e){alert('La mémoire locale est presque pleine. Exporte une sauvegarde puis supprime les anciens échanges si nécessaire.')}}
 function refreshUI(){const $=id=>document.getElementById(id);$('xp').textContent=state.xp;$('wordsCount').textContent=state.vocabulary.length;$('errorsCount').textContent=state.errors.length;$('levelPill').textContent='Niveau '+state.profile.level;$('homeSummary').textContent=`${state.lessonsDone} leçon(s) terminée(s) · ${state.messages.length} messages conservés · objectif : ${state.profile.goal}.`;$('memChats').textContent=state.messages.length;$('memWords').textContent=state.vocabulary.length;$('memErrors').textContent=state.errors.length;$('profileText').textContent=`Niveau actuel : ${state.profile.level}. Objectif : ${state.profile.goal}. Rythme : ${state.profile.minutesPerDay} minutes par jour. Méthode : ${state.profile.style}.`;$('reviewSummary').textContent=state.errors.length?`${state.errors.length} difficulté(s) mémorisée(s), issues de tes réponses.`:'Aucune erreur enregistrée pour le moment.';renderVocab();renderChat()}
 function show(page){['home','tutor','lessons','vocab','memory'].forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==page));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='tutor')setTimeout(()=>document.getElementById('message').focus({preventScroll:true}),100)}
-function speak(text){if(!('speechSynthesis'in window)){alert('La lecture vocale n’est pas disponible dans ce navigateur.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.82;speechSynthesis.speak(u)}function speakLast(){if(state.lastTeacherReply)speak(state.lastTeacherReply);else alert('Ton professeur n’a pas encore répondu.')}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("La lecture vocale n'est pas disponible sur cet appareil.");
+    return;
+  }
+
+  const synth = window.speechSynthesis;
+  synth.cancel();
+
+  const voices = synth.getVoices();
+
+  // Sépare les passages russes et français
+  const parts = text.split(/([\u0400-\u04FF]+)/).filter(Boolean);
+
+  if (!parts.length) {
+    alert("Aucun texte à lire.");
+    return;
+  }
+
+  parts.forEach(part => {
+    const isRussian = /[\u0400-\u04FF]/.test(part);
+
+    const utterance = new SpeechSynthesisUtterance(part);
+
+    utterance.lang = isRussian ? "ru-RU" : "fr-FR";
+    utterance.rate = 0.85;
+    utterance.volume = 1;
+    utterance.pitch = 1;
+
+    const language = isRussian ? "ru" : "fr";
+
+    const voice = voices.find(v =>
+      v.lang.toLowerCase() === utterance.lang.toLowerCase()
+    ) || voices.find(v =>
+      v.lang.toLowerCase().startsWith(language)
+    );
+
+    if (voice) {
+      utterance.voice = voice;
+    }
+
+    utterance.onerror = function(event) {
+      console.error("Erreur vocale :", event.error);
+    };
+
+    synth.speak(utterance);
+  });
+
+  synth.resume();
+}
+
 function addBubble(role,text,save=true){const box=document.createElement('div');box.className='bubble '+(role==='user'?'user':'teacher');const who=document.createElement('small');who.textContent=role==='user'?'TOI':'PROFESSEUR';const body=document.createElement('div');body.textContent=text;box.append(who,body);document.getElementById('chatlog').append(box);document.getElementById('chatlog').scrollTop=999999;if(save){state.messages.push({role,text,at:new Date().toISOString()});if(state.messages.length>1000)state.messages=state.messages.slice(-1000);persist()}}
 function renderChat(){const c=document.getElementById('chatlog');if(!c)return;c.innerHTML='';if(!state.messages.length){const welcome='Привет ! Je suis ton professeur de russe. Écris une phrase, pose une question ou commence par te présenter. Je garderai une trace de notre travail sur cet iPhone.';addBubble('teacher',welcome,false)}else state.messages.forEach(m=>addBubble(m.role,m.text,false));}
 function normalize(s){return s.toLowerCase().replace(/[.,!?;:«»"']/g,'').trim()}
