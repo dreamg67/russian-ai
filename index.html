@@ -1,144 +1,694 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><meta name="description" content="Ton professeur personnel de russe, avec mémoire locale et entraînement vocal."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Russian AI — Professeur de russe</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Ton professeur personnel de russe, avec mémoire locale et entraînement vocal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Russian AI — Professeur de russe</title>
+
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1a1c21;--panel2:#22252b;--text:#f4f4f5;--muted:#a5a7ae;--gold:#e4bd70;--line:#30333b;--green:#8ed3a4;--red:#e58d8d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.wrap{max-width:760px;margin:auto;padding:18px 16px 110px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}.brand{font-weight:850;letter-spacing:1.8px}.brand span,.gold{color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:20px}h1{font-size:28px;line-height:1.12;margin:9px 0}h2{font-size:19px;margin:0}.sub{color:var(--muted);line-height:1.5;margin:0 0 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0}.hero{background:linear-gradient(135deg,#25231e,#191b20);border-color:#49402e}.ru{font-size:32px;font-weight:850;margin:12px 0 4px}.phon{color:var(--gold);font-size:14px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{font-size:21px;display:block}.stat small{color:var(--muted);font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}button{border:0;border-radius:12px;padding:13px 15px;background:var(--gold);color:#171717;font-weight:800;font-size:14px;cursor:pointer}button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.danger{background:#3a2224;border:1px solid #714044;color:#ffd8d8}button:disabled{opacity:.45}.full{width:100%;margin-top:10px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#15161aee;border-top:1px solid var(--line);display:flex;gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:5}.tabs button{background:transparent;color:var(--muted);flex:1;padding:9px 2px;font-size:12px}.tabs button.active{color:var(--gold)}.hidden{display:none!important}.input,textarea{width:100%;padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:white;font:16px inherit}.chatlog{display:flex;flex-direction:column;gap:10px;max-height:48vh;overflow:auto;padding:3px 0}.bubble{max-width:92%;padding:12px 13px;border-radius:15px;line-height:1.45;white-space:pre-wrap}.bubble.teacher{background:var(--panel2);align-self:flex-start;border:1px solid var(--line)}.bubble.user{background:#283343;align-self:flex-end}.bubble small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.chattools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.note{background:#20251f;border:1px solid #354536;color:#c7e4cd;padding:12px;border-radius:13px;font-size:13px;line-height:1.45}.warning{background:#2c261b;border:1px solid #59472a;color:#f1d9a7;padding:12px;border-radius:13px;font-size:13px;line-height:1.45}.wordrow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.wordrow:last-child{border:0}.progress{height:8px;background:#30333b;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--gold)}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#302a20;color:var(--gold);font-size:11px}.footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin-top:25px}.filelabel{display:block;text-align:center;margin-top:9px;padding:12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}@media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.chatlog{max-height:520px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand">RUSSIAN <span>AI</span></div><div class="tag">PROFESSEUR PERSONNEL</div></header>
+:root{color-scheme:dark;--bg:#101114;--panel:#1a1c21;--panel2:#22252b;--text:#f4f4f5;--muted:#a5a7ae;--gold:#e4bd70;--line:#30333b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:auto;padding:18px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.brand{font-weight:850;letter-spacing:1.8px}
+.brand span,.gold{color:var(--gold)}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+h1{font-size:28px;line-height:1.12;margin:9px 0}
+h2{font-size:19px;margin:0}
+.sub{color:var(--muted);line-height:1.5;margin:0 0 18px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0}
+.hero{background:linear-gradient(135deg,#25231e,#191b20);border-color:#49402e}
+.ru{font-size:32px;font-weight:850;margin:12px 0 4px}
+.phon{color:var(--gold);font-size:14px}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-size:21px;display:block}
+.stat small{color:var(--muted);font-size:11px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+button{border:0;border-radius:12px;padding:13px 15px;background:var(--gold);color:#171717;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button.danger{background:#3a2224;border:1px solid #714044;color:#ffd8d8}
+button:disabled{opacity:.45}
+.full{width:100%;margin-top:10px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#15161aee;border-top:1px solid var(--line);display:flex;gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:5}
+.tabs button{background:transparent;color:var(--muted);flex:1;padding:9px 2px;font-size:12px}
+.tabs button.active{color:var(--gold)}
+.hidden{display:none!important}
+.input,textarea{width:100%;padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:white;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+.chatlog{display:flex;flex-direction:column;gap:10px;max-height:48vh;overflow:auto;padding:3px 0}
+.bubble{max-width:92%;padding:12px 13px;border-radius:15px;line-height:1.45;white-space:pre-wrap}
+.bubble.teacher{background:var(--panel2);align-self:flex-start;border:1px solid var(--line)}
+.bubble.user{background:#283343;align-self:flex-end}
+.bubble small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.chattools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{background:#20251f;border:1px solid #354536;color:#c7e4cd;padding:12px;border-radius:13px;font-size:13px;line-height:1.45}
+.warning{background:#2c261b;border:1px solid #59472a;color:#f1d9a7;padding:12px;border-radius:13px;font-size:13px;line-height:1.45}
+.wordrow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.wordrow:last-child{border:0}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#302a20;color:var(--gold);font-size:11px}
+.filelabel{display:block;text-align:center;margin-top:9px;padding:12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+@media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.chatlog{max-height:520px}}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+<div class="brand">RUSSIAN <span>AI</span></div>
+<div class="tag">PROFESSEUR PERSONNEL</div>
+</header>
+
 <main id="home">
-<div class="eyebrow">Ton apprentissage, suivi dans le temps</div><h1>Привет !<br>On reprend ensemble.</h1><p class="sub">Un professeur patient et exigeant, qui adapte les révisions à tes réponses.</p>
-<section class="hero"><div class="eyebrow">Expression du jour</div><div class="ru">Как дела?</div><div class="phon">Prononciation : kak di-LA ?</div><p>« Comment ça va ? »</p><button class="secondary full" onclick="speak('Как дела?')">🔊 Écouter en russe</button></section>
-<div class="stats"><div class="stat"><b id="xp">0</b><small>Points</small></div><div class="stat"><b id="wordsCount">0</b><small>Mots mémorisés</small></div><div class="stat"><b id="errorsCount">0</b><small>Points à revoir</small></div></div>
-<div class="sectionhead"><h2>Reprendre ton cours</h2><span class="pill" id="levelPill">Débutant A0</span></div><div class="card"><p id="homeSummary" class="sub">Ton historique et tes progrès seront conservés sur cet iPhone.</p><button class="full" onclick="show('tutor')">Continuer avec le professeur</button></div>
+<div class="eyebrow">Ton apprentissage, suivi dans le temps</div>
+<h1>Привет !<br>On reprend ensemble.</h1>
+<p class="sub">Un professeur patient et exigeant, qui adapte les révisions à tes réponses.</p>
+
+<section class="hero">
+<div class="eyebrow">Expression du jour</div>
+<div class="ru">Как дела?</div>
+<div class="phon">Prononciation : kak di-LA ?</div>
+<p>« Comment ça va ? »</p>
+<button class="secondary full" onclick="speak('Как дела?')">🔊 Écouter en russe</button>
+</section>
+
+<div class="stats">
+<div class="stat"><b id="xp">0</b><small>Points</small></div>
+<div class="stat"><b id="wordsCount">0</b><small>Mots mémorisés</small></div>
+<div class="stat"><b id="errorsCount">0</b><small>Points à revoir</small></div>
+</div>
+
+<div class="sectionhead">
+<h2>Reprendre ton cours</h2>
+<span class="pill" id="levelPill">Débutant A0</span>
+</div>
+
+<div class="card">
+<p id="homeSummary" class="sub">Ton historique et tes progrès seront conservés sur cet iPhone.</p>
+<button class="full" onclick="show('tutor')">Continuer avec le professeur</button>
+</div>
+
 <div class="note">💡 Astuce : utilise le micro du clavier iPhone pour dicter tes réponses en russe si la reconnaissance vocale intégrée au navigateur n'est pas disponible.</div>
 </main>
-<main id="tutor" class="hidden"><div class="eyebrow">Cours particulier</div><h1>Parle avec ton professeur</h1><p class="sub">Écris en russe ou en français. Le professeur conserve l'échange dans ta mémoire locale.</p><div class="card"><div class="chatlog" id="chatlog" aria-live="polite"></div><textarea id="message" rows="2" placeholder="Écris une phrase en russe ou pose une question…"></textarea><div class="chattools"><button class="full" onclick="sendMessage()">Envoyer</button><button class="secondary full" onclick="speakLast()">🔊 Réécouter sa réponse</button></div><div class="muted" id="voiceHint" style="margin-top:9px">Pour parler : touche le micro de dictée du clavier iPhone, puis dicte ta phrase.</div></div><div class="card"><strong>Situation du jour : faire connaissance</strong><p class="muted">Essaie d'écrire : « Привет! Меня зовут… » (Salut ! Je m'appelle…)</p><button class="secondary" onclick="document.getElementById('message').value='Привет! Меня зовут Jérémie.';document.getElementById('message').focus()">Utiliser cet exemple</button></div></main>
-<main id="lessons" class="hidden"><div class="eyebrow">Parcours progressif</div><h1>Leçons</h1><p class="sub">Commence par les bases. Le professeur te proposera ensuite des révisions ciblées.</p><div class="card"><span class="pill">A0 · Leçon 1</span><h2 style="margin-top:10px">Saluer et se présenter</h2><p class="muted">Привет · Здравствуйте · Меня зовут…</p><button class="full" onclick="lessonDrill()">Faire la mini-leçon</button></div><div class="card"><h2>Révisions personnalisées</h2><p class="muted" id="reviewSummary">Aucune erreur enregistrée pour le moment.</p><button class="secondary full" onclick="reviewErrors()">Réviser mes difficultés</button></div></main>
-<main id="vocab" class="hidden"><div class="eyebrow">Mémoire du vocabulaire</div><h1>Mes mots</h1><p class="sub">Les mots ajoutés pendant les cours restent enregistrés sur cet appareil.</p><div class="card" id="vocabList"></div><div class="card"><h2>Ajouter un mot</h2><input class="input" id="newRu" placeholder="Mot ou expression en russe"><input class="input" id="newFr" style="margin-top:8px" placeholder="Traduction en français"><button class="full" onclick="addWord()">Enregistrer le mot</button></div></main>
-<main id="memory" class="hidden"><div class="eyebrow">Mémoire personnelle</div><h1>Tout ton parcours</h1><p class="sub">Historique des échanges, mots, erreurs, leçons et préférences pédagogiques.</p><div class="stats"><div class="stat"><b id="memChats">0</b><small>Messages</small></div><div class="stat"><b id="memWords">0</b><small>Mots</small></div><div class="stat"><b id="memErrors">0</b><small>Erreurs suivies</small></div></div><div class="card"><h2>Profil d'apprentissage</h2><p class="muted" id="profileText"></p><button class="secondary full" onclick="editGoal()">Modifier mon objectif</button></div><div class="card"><h2>Sauvegarde complète</h2><p class="muted">Exporte une copie de ta mémoire. Garde ce fichier dans Fichiers ou iCloud pour pouvoir la restaurer si tu changes d'iPhone ou effaces les données du site.</p><button class="full" onclick="exportMemory()">⬇️ Exporter ma mémoire</button><label class="filelabel">Importer une sauvegarde JSON<input id="importFile" type="file" accept="application/json,.json" hidden onchange="importMemory(event)"></label></div><div class="warning">La mémoire est stockée dans le navigateur de cet iPhone. Elle n'est pas synchronisée automatiquement avec un autre appareil. Si tu effaces les données du site ou désinstalles les données PWA, tu peux la perdre : exporte régulièrement une sauvegarde. Les messages restent sur l'appareil et ne sont pas envoyés à un service IA externe dans cette version.</div><button class="danger full" onclick="clearMemory()">Effacer toute ma mémoire</button></main>
+
+<main id="tutor" class="hidden">
+<div class="eyebrow">Cours particulier</div>
+<h1>Parle avec ton professeur</h1>
+<p class="sub">Écris en russe ou en français. Le professeur conserve l'échange dans ta mémoire locale.</p>
+
+<div class="card">
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<textarea id="message" rows="2" placeholder="Écris une phrase en russe ou pose une question…"></textarea>
+
+<div class="chattools">
+<button class="full" onclick="sendMessage()">Envoyer</button>
+<button class="secondary full" onclick="speakLast()">🔊 Réécouter sa réponse</button>
 </div>
-<nav class="tabs"><button data-page="home" class="active" onclick="show('home')">⌂<br>Accueil</button><button data-page="tutor" onclick="show('tutor')">◉<br>Professeur</button><button data-page="lessons" onclick="show('lessons')">▤<br>Leçons</button><button data-page="vocab" onclick="show('vocab')">АБ<br>Mots</button><button data-page="memory" onclick="show('memory')">▣<br>Mémoire</button></nav>
+
+<div class="muted" id="voiceHint" style="margin-top:9px">Pour parler : touche le micro de dictée du clavier iPhone, puis dicte ta phrase.</div>
+</div>
+
+<div class="card">
+<strong>Situation du jour : faire connaissance</strong>
+<p class="muted">Essaie d'écrire : « Привет! Меня зовут… » (Salut ! Je m'appelle…)</p>
+<button class="secondary" onclick="useExample()">Utiliser cet exemple</button>
+</div>
+</main>
+
+<main id="lessons" class="hidden">
+<div class="eyebrow">Parcours progressif</div>
+<h1>Leçons</h1>
+<p class="sub">Commence par les bases. Le professeur te proposera ensuite des révisions ciblées.</p>
+
+<div class="card">
+<span class="pill">A0 · Leçon 1</span>
+<h2 style="margin-top:10px">Saluer et se présenter</h2>
+<p class="muted">Привет · Здравствуйте · Меня зовут…</p>
+<button class="full" onclick="lessonDrill()">Faire la mini-leçon</button>
+</div>
+
+<div class="card">
+<h2>Révisions personnalisées</h2>
+<p class="muted" id="reviewSummary">Aucune erreur enregistrée pour le moment.</p>
+<button class="secondary full" onclick="reviewErrors()">Réviser mes difficultés</button>
+</div>
+</main>
+
+<main id="vocab" class="hidden">
+<div class="eyebrow">Mémoire du vocabulaire</div>
+<h1>Mes mots</h1>
+<p class="sub">Les mots ajoutés pendant les cours restent enregistrés sur cet appareil.</p>
+
+<div class="card" id="vocabList"></div>
+
+<div class="card">
+<h2>Ajouter un mot</h2>
+<input class="input" id="newRu" placeholder="Mot ou expression en russe">
+<input class="input" id="newFr" style="margin-top:8px" placeholder="Traduction en français">
+<button class="full" onclick="addWord()">Enregistrer le mot</button>
+</div>
+</main>
+
+<main id="memory" class="hidden">
+<div class="eyebrow">Mémoire personnelle</div>
+<h1>Tout ton parcours</h1>
+<p class="sub">Historique des échanges, mots, erreurs, leçons et préférences pédagogiques.</p>
+
+<div class="stats">
+<div class="stat"><b id="memChats">0</b><small>Messages</small></div>
+<div class="stat"><b id="memWords">0</b><small>Mots</small></div>
+<div class="stat"><b id="memErrors">0</b><small>Erreurs suivies</small></div>
+</div>
+
+<div class="card">
+<h2>Profil d'apprentissage</h2>
+<p class="muted" id="profileText"></p>
+<button class="secondary full" onclick="editGoal()">Modifier mon objectif</button>
+</div>
+
+<div class="card">
+<h2>Sauvegarde complète</h2>
+<p class="muted">Exporte une copie de ta mémoire. Garde ce fichier dans Fichiers ou iCloud pour pouvoir la restaurer si tu changes d'iPhone ou effaces les données du site.</p>
+<button class="full" onclick="exportMemory()">⬇️ Exporter ma mémoire</button>
+<label class="filelabel">Importer une sauvegarde JSON
+<input id="importFile" type="file" accept="application/json,.json" hidden onchange="importMemory(event)">
+</label>
+</div>
+
+<div class="warning">La mémoire est stockée dans le navigateur de cet iPhone. Elle n'est pas synchronisée automatiquement avec un autre appareil. Si tu effaces les données du site ou désinstalles les données PWA, tu peux la perdre : exporte régulièrement une sauvegarde. Les messages restent sur l'appareil et ne sont pas envoyés à un service IA externe dans cette version.</div>
+
+<button class="danger full" onclick="clearMemory()">Effacer toute ma mémoire</button>
+</main>
+</div>
+
+<nav class="tabs">
+<button data-page="home" class="active" onclick="show('home')">⌂<br>Accueil</button>
+<button data-page="tutor" onclick="show('tutor')">◉<br>Professeur</button>
+<button data-page="lessons" onclick="show('lessons')">▤<br>Leçons</button>
+<button data-page="vocab" onclick="show('vocab')">АБ<br>Mots</button>
+<button data-page="memory" onclick="show('memory')">▣<br>Mémoire</button>
+</nav>
+
 <script>
-const KEY='russianAI_complete_v2';
-const starterWords=[{ru:'Привет',fr:'Salut',phon:'pri-VIET',learned:false},{ru:'Здравствуйте',fr:'Bonjour (poli)',phon:'ZDRAS-tvooy-tyé',learned:false},{ru:'Спасибо',fr:'Merci',phon:'spa-SI-ba',learned:false},{ru:'Пожалуйста',fr:'S’il te plaît / De rien',phon:'pa-JA-lou-sta',learned:false},{ru:'До свидания',fr:'Au revoir',phon:'da svi-DA-ni-ya',learned:false},{ru:'Как дела?',fr:'Comment ça va ?',phon:'kak di-LA',learned:false},{ru:'Меня зовут…',fr:'Je m’appelle…',phon:'mi-NYA za-VOOT',learned:false}];
-const fresh={version:2,createdAt:new Date().toISOString(),profile:{level:'A0',goal:'Me débrouiller dans les conversations courantes',minutesPerDay:15,style:'Professeur réaliste, patient et exigeant',communication:'Texte et voix'},xp:0,lessonsDone:0,streak:0,lastStudyDate:'',messages:[],vocabulary:starterWords,errors:[],topics:[],lastTeacherReply:'',sessions:0};
-let state=loadState();function loadState(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||x.version!==2)return structuredClone(fresh);return {...structuredClone(fresh),...x,profile:{...fresh.profile,...x.profile},vocabulary:Array.isArray(x.vocabulary)?x.vocabulary:starterWords,messages:Array.isArray(x.messages)?x.messages:[],errors:Array.isArray(x.errors)?x.errors:[]}}catch(e){return structuredClone(fresh)}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));refreshUI()}catch(e){alert('La mémoire locale est presque pleine. Exporte une sauvegarde puis supprime les anciens échanges si nécessaire.')}}
-function refreshUI(){const $=id=>document.getElementById(id);$('xp').textContent=state.xp;$('wordsCount').textContent=state.vocabulary.length;$('errorsCount').textContent=state.errors.length;$('levelPill').textContent='Niveau '+state.profile.level;$('homeSummary').textContent=`${state.lessonsDone} leçon(s) terminée(s) · ${state.messages.length} messages conservés · objectif : ${state.profile.goal}.`;$('memChats').textContent=state.messages.length;$('memWords').textContent=state.vocabulary.length;$('memErrors').textContent=state.errors.length;$('profileText').textContent=`Niveau actuel : ${state.profile.level}. Objectif : ${state.profile.goal}. Rythme : ${state.profile.minutesPerDay} minutes par jour. Méthode : ${state.profile.style}.`;$('reviewSummary').textContent=state.errors.length?`${state.errors.length} difficulté(s) mémorisée(s), issues de tes réponses.`:'Aucune erreur enregistrée pour le moment.';renderVocab();renderChat()}
-function show(page){['home','tutor','lessons','vocab','memory'].forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==page));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='tutor')setTimeout(()=>document.getElementById('message').focus({preventScroll:true}),100)}
+"use strict";
 
+const KEY = 'russianAI_complete_v2';
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) {
-    alert("La lecture vocale n'est pas disponible sur cet iPhone.");
-    return;
-  }
+const starterWords = [
+{ru:'Привет',fr:'Salut',phon:'pri-VIET',learned:false},
+{ru:'Здравствуйте',fr:'Bonjour (poli)',phon:'ZDRAS-tvooy-tyé',learned:false},
+{ru:'Спасибо',fr:'Merci',phon:'spa-SI-ba',learned:false},
+{ru:'Пожалуйста',fr:'S’il te plaît / De rien',phon:'pa-JA-lou-sta',learned:false},
+{ru:'До свидания',fr:'Au revoir',phon:'da svi-DA-ni-ya',learned:false},
+{ru:'Как дела?',fr:'Comment ça va ?',phon:'kak di-LA',learned:false},
+{ru:'Меня зовут…',fr:'Je m’appelle…',phon:'mi-NYA za-VOOT',learned:false}
+];
 
-  if (!text || !text.trim()) {
-    alert("Aucun texte à lire.");
-    return;
-  }
+const fresh = {
+version:2,
+createdAt:new Date().toISOString(),
+profile:{
+level:'A0',
+goal:'Me débrouiller dans les conversations courantes',
+minutesPerDay:15,
+style:'Professeur réaliste, patient et exigeant',
+communication:'Texte et voix'
+},
+xp:0,
+lessonsDone:0,
+streak:0,
+lastStudyDate:'',
+messages:[],
+vocabulary:starterWords,
+errors:[],
+topics:[],
+lastTeacherReply:'',
+sessions:0
+};
 
-  const synth = window.speechSynthesis;
-
-  // Arrête toute lecture précédente
-  synth.cancel();
-
-  // Récupère les voix disponibles sur l'iPhone
-  const voices = synth.getVoices();
-
-  // Sépare les passages russes et français
-  const parts = text.match(/[\u0400-\u04FF]+|[^\u0400-\u04FF]+/g);
-
-  if (!parts || !parts.length) return;
-
-  let index = 0;
-
-  function playNext() {
-    if (index >= parts.length) return;
-
-    const part = parts[index];
-    const isRussian = /[\u0400-\u04FF]/.test(part);
-
-    const utterance = new SpeechSynthesisUtterance(part);
-
-    utterance.lang = isRussian ? "ru-RU" : "fr-FR";
-    utterance.rate = 0.82;
-    utterance.pitch = 1;
-    utterance.volume = 1;
-
-    const wantedLang = isRussian ? "ru" : "fr";
-
-    const voice = voices.find(v =>
-      v.lang.toLowerCase() === (isRussian ? "ru-ru" : "fr-fr")
-    ) || voices.find(v =>
-      v.lang.toLowerCase().startsWith(wantedLang)
-    );
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    utterance.onend = function() {
-      index++;
-      playNext();
-    };
-
-    utterance.onerror = function(event) {
-      console.error("Erreur de lecture vocale :", event.error);
-      index++;
-      playNext();
-    };
-
-    synth.speak(utterance);
-  }
-
-  // Relance le moteur vocal iOS
-  synth.resume();
-
-  // Démarre la lecture
-  playNext();
+function cloneFresh(){
+return JSON.parse(JSON.stringify(fresh));
 }
 
-function addBubble(role,text,save=true){const box=document.createElement('div');box.className='bubble '+(role==='user'?'user':'teacher');const who=document.createElement('small');who.textContent=role==='user'?'TOI':'PROFESSEUR';const body=document.createElement('div');body.textContent=text;box.append(who,body);document.getElementById('chatlog').append(box);document.getElementById('chatlog').scrollTop=999999;if(save){state.messages.push({role,text,at:new Date().toISOString()});if(state.messages.length>1000)state.messages=state.messages.slice(-1000);persist()}}
-function renderChat(){const c=document.getElementById('chatlog');if(!c)return;c.innerHTML='';if(!state.messages.length){const welcome='Привет ! Je suis ton professeur de russe. Écris une phrase, pose une question ou commence par te présenter. Je garderai une trace de notre travail sur cet iPhone.';addBubble('teacher',welcome,false)}else state.messages.forEach(m=>addBubble(m.role,m.text,false));}
-function normalize(s){return s.toLowerCase().replace(/[.,!?;:«»"']/g,'').trim()}
-function teacherReply(input){const t=normalize(input);let reply='';let error=null;const known=[['я хочу вода','я хочу воды','Après «хочу» dans cette phrase, on emploie «воды» (génitif).'],['меня зовут jeremie','меня зовут Jérémie','La structure «Меня зовут…» signifie «Je m’appelle…». Le prénom peut être écrit en alphabet latin si tu débutes.'],['спасиба','спасибо','Attention à l’orthographe : Спасибо. Le son final est proche de «a», mais le mot s’écrit avec о.']];for(const [bad,good,why] of known){if(t.includes(bad)){error={input,correction:good,explanation:why,at:new Date().toISOString()};reply=`Bonne tentative ! On comprend ton idée.\n\nCorrection : ${good}\n\n${why}\n\nRéessaie en écrivant la phrase corrigée.`;break}}
-if(!reply&&/(привет|здравствуйте)/.test(t)){reply='Привет ! Очень приятно. (Salut ! Enchanté.)\n\nPour continuer, essaie d’écrire : « Меня зовут… » (Je m’appelle…).'}
-if(!reply&&/(меня зовут|я зовут)/.test(t)){if(t.startsWith('я зовут')){error={input,correction:'Меня зовут…',explanation:'Pour dire « je m’appelle », la formule est «Меня зовут…», pas «Я зовут…».',at:new Date().toISOString()};reply='Presque ! Pour te présenter, dis : « Меня зовут… »\nCela signifie « Je m’appelle… ». Réécris ta présentation.'}else reply='Très bien ! « Меня зовут… » est la bonne structure pour dire ton prénom. Maintenant, ajoute : « А тебя? » (Et toi ?).'}
-if(!reply&&/(спасибо|пожалуйста|до свидания)/.test(t))reply='Bien joué, tu utilises une expression utile. Peux-tu écrire une courte phrase complète avec ce mot ?';
-if(!reply&&/[а-яё]/i.test(input))reply='J’ai bien reçu ta phrase en russe. Dans cette version gratuite, je peux corriger certaines erreurs et te guider avec les exercices intégrés, mais je ne dispose pas encore d’un modèle d’IA génératif capable d’analyser librement toutes les phrases.\n\nEssaie une phrase de présentation : « Привет! Меня зовут… ».';
-if(!reply)reply='D’accord. Je peux t’aider à apprendre le russe pas à pas. Essaie de me répondre en russe, même avec une phrase très courte : « Привет », « Спасибо » ou « Меня зовут… ». Je garderai tes messages dans ton historique.';
-if(error){state.errors.push(error);if(state.errors.length>300)state.errors=state.errors.slice(-300)}return reply}
+function loadState(){
+try{
+const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+if(!x || x.version !== 2) return cloneFresh();
+
+return {
+...cloneFresh(),
+...x,
+profile:{...fresh.profile,...x.profile},
+vocabulary:Array.isArray(x.vocabulary)?x.vocabulary:cloneFresh().vocabulary,
+messages:Array.isArray(x.messages)?x.messages:[],
+errors:Array.isArray(x.errors)?x.errors:[]
+};
+}catch(e){
+return cloneFresh();
+}
+}
+
+let state = loadState();
+
+function persist(){
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+refreshUI();
+}catch(e){
+alert('La mémoire locale est presque pleine. Exporte une sauvegarde.');
+}
+}
+
+function refreshUI(){
+const $ = id => document.getElementById(id);
+
+$('xp').textContent = state.xp;
+$('wordsCount').textContent = state.vocabulary.length;
+$('errorsCount').textContent = state.errors.length;
+$('levelPill').textContent = 'Niveau '+state.profile.level;
+
+$('homeSummary').textContent =
+`${state.lessonsDone} leçon(s) terminée(s) · ${state.messages.length} messages conservés · objectif : ${state.profile.goal}.`;
+
+$('memChats').textContent = state.messages.length;
+$('memWords').textContent = state.vocabulary.length;
+$('memErrors').textContent = state.errors.length;
+
+$('profileText').textContent =
+`Niveau actuel : ${state.profile.level}. Objectif : ${state.profile.goal}. Rythme : ${state.profile.minutesPerDay} minutes par jour. Méthode : ${state.profile.style}.`;
+
+$('reviewSummary').textContent = state.errors.length
+? `${state.errors.length} difficulté(s) mémorisée(s), issues de tes réponses.`
+: 'Aucune erreur enregistrée pour le moment.';
+
+renderVocab();
+renderChat();
+}
+
+function show(page){
+['home','tutor','lessons','vocab','memory'].forEach(p=>{
+document.getElementById(p).classList.toggle('hidden',p!==page);
+});
+
+document.querySelectorAll('.tabs button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===page);
+});
+
+if(page==='tutor'){
+setTimeout(()=>{
+document.getElementById('message').focus({preventScroll:true});
+},100);
+}
+}
+
+/* LECTURE VOCALE */
+
+let speechQueue = [];
+let speechIndex = 0;
+let speechVoices = [];
+
+function loadVoices(){
+if(!('speechSynthesis' in window)) return;
+speechVoices = window.speechSynthesis.getVoices() || [];
+}
+
+if('speechSynthesis' in window){
+loadVoices();
+window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speak(text){
+if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+alert("La lecture vocale n'est pas disponible dans ce navigateur.");
+return;
+}
+
+if(!text || !text.trim()){
+alert('Aucun texte à lire.');
+return;
+}
+
+const synth = window.speechSynthesis;
+synth.cancel();
+
+speechQueue = text.match(/[\u0400-\u04FF]+|[^\u0400-\u04FF]+/g) || [];
+speechIndex = 0;
+
+if(!speechQueue.length) return;
+
+loadVoices();
+synth.resume();
+playNextSpeech();
+}
+
+function playNextSpeech(){
+if(speechIndex >= speechQueue.length) return;
+
+const part = speechQueue[speechIndex];
+const isRussian = /[\u0400-\u04FF]/.test(part);
+const lang = isRussian ? 'ru-RU' : 'fr-FR';
+
+const utterance = new SpeechSynthesisUtterance(part);
+utterance.lang = lang;
+utterance.rate = isRussian ? 0.82 : 0.92;
+utterance.pitch = 1;
+utterance.volume = 1;
+
+const voice = speechVoices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())
+|| speechVoices.find(v=>v.lang.toLowerCase().startsWith(isRussian?'ru':'fr'));
+
+if(voice) utterance.voice = voice;
+
+utterance.onend = ()=>{
+speechIndex++;
+playNextSpeech();
+};
+
+utterance.onerror = (event)=>{
+console.warn('Erreur de lecture vocale :',event.error);
+speechIndex++;
+playNextSpeech();
+};
+
+window.speechSynthesis.speak(utterance);
+}
+
+function speakLast(){
+if(state.lastTeacherReply){
+speak(state.lastTeacherReply);
+}else{
+alert("Le professeur n'a pas encore répondu.");
+}
+}
+
+/* CONVERSATION */
+
+function addBubble(role,text,save=true){
+const box = document.createElement('div');
+box.className = 'bubble '+(role==='user'?'user':'teacher');
+
+const who = document.createElement('small');
+who.textContent = role==='user'?'TOI':'PROFESSEUR';
+
+const body = document.createElement('div');
+body.textContent = text;
+
+box.append(who,body);
+document.getElementById('chatlog').append(box);
+document.getElementById('chatlog').scrollTop = 999999;
+
+if(save){
+state.messages.push({role,text,at:new Date().toISOString()});
+if(state.messages.length>1000) state.messages = state.messages.slice(-1000);
+persist();
+}
+}
+
+function renderChat(){
+const c = document.getElementById('chatlog');
+if(!c) return;
+
+c.innerHTML = '';
+
+if(!state.messages.length){
+const welcome = 'Привет ! Je suis ton professeur de russe. Écris une phrase, pose une question ou commence par te présenter. Je garderai une trace de notre travail sur cet iPhone.';
+addBubble('teacher',welcome,false);
+}else{
+state.messages.forEach(m=>addBubble(m.role,m.text,false));
+}
+}
+
+function normalize(s){
+return s.toLowerCase().replace(/[.,!?;:«»"']/g,'').trim();
+}
+
+function teacherReply(input){
+const t = normalize(input);
+let reply = '';
+let error = null;
+
+const known = [
+['я хочу вода','я хочу воды','Après «хочу» dans cette phrase, on emploie «воды» (génitif).'],
+['меня зовут jeremie','меня зовут Jérémie','La structure «Меня зовут…» signifie «Je m’appelle…». Le prénom peut être écrit en alphabet latin si tu débutes.'],
+['спасиба','спасибо','Attention à l’orthographe : Спасибо. Le son final est proche de «a», mais le mot s’écrit avec о.']
+];
+
+for(const [bad,good,why] of known){
+if(t.includes(bad)){
+error = {input,correction:good,explanation:why,at:new Date().toISOString()};
+reply = `Bonne tentative ! On comprend ton idée.\n\nCorrection : ${good}\n\n${why}\n\nRéessaie en écrivant la phrase corrigée.`;
+break;
+}
+}
+
+if(!reply && /(привет|здравствуйте)/.test(t)){
+reply = 'Привет ! Очень приятно. (Salut ! Enchanté.)\n\nPour continuer, essaie d’écrire : « Меня зовут… » (Je m’appelle…).';
+}
+
+if(!reply && /(меня зовут|я зовут)/.test(t)){
+if(t.startsWith('я зовут')){
+error = {
+input,
+correction:'Меня зовут…',
+explanation:'Pour dire « je m’appelle », la formule est «Меня зовут…», pas «Я зовут…».',
+at:new Date().toISOString()
+};
+
+reply = 'Presque ! Pour te présenter, dis : « Меня зовут… »\nCela signifie « Je m’appelle… ». Réécris ta présentation.';
+}else{
+reply = 'Très bien ! « Меня зовут… » est la bonne structure pour dire ton prénom. Maintenant, ajoute : « А тебя? » (Et toi ?).';
+}
+}
+
+if(!reply && /(спасибо|пожалуйста|до свидания)/.test(t)){
+reply = 'Bien joué, tu utilises une expression utile. Peux-tu écrire une courte phrase complète avec ce mot ?';
+}
+
+if(!reply && /[а-яё]/i.test(input)){
+reply = 'J’ai bien reçu ta phrase en russe. Dans cette version gratuite, je peux corriger certaines erreurs et te guider avec les exercices intégrés, mais je ne dispose pas encore d’un modèle d’IA génératif capable d’analyser librement toutes les phrases.\n\nEssaie une phrase de présentation : « Привет! Меня зовут… ».';
+}
+
+if(!reply){
+reply = 'D’accord. Je peux t’aider à apprendre le russe pas à pas. Essaie de me répondre en russe, même avec une phrase très courte : « Привет », « Спасибо » ou « Меня зовут… ». Je garderai tes messages dans ton historique.';
+}
+
+if(error){
+state.errors.push(error);
+if(state.errors.length>300) state.errors = state.errors.slice(-300);
+}
+
+return reply;
+}
 
 function sendMessage(){
-  const el = document.getElementById('message');
-  const text = el.value.trim();
-  if (!text) return;
+const el = document.getElementById('message');
+const text = el.value.trim();
 
-  el.value = '';
-  addBubble('user', text);
+if(!text) return;
 
-  const reply = teacherReply(text);
-  state.lastTeacherReply = reply;
+el.value = '';
+addBubble('user',text);
 
-  addBubble('teacher', reply);
-  state.xp += 1;
-  persist();
+const reply = teacherReply(text);
+state.lastTeacherReply = reply;
 
-  speak(reply);
+addBubble('teacher',reply);
+state.xp += 1;
+persist();
+
+/* Lecture automatique de la réponse */
+speak(reply);
 }
 
-document.getElementById('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
-function renderVocab(){const c=document.getElementById('vocabList');if(!c)return;c.innerHTML=state.vocabulary.map((w,i)=>{const d=document.createElement('div');d.className='wordrow';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.ru;const fr=document.createElement('div');fr.className='muted';fr.textContent=w.fr;left.append(strong,fr);const b=document.createElement('button');b.className='secondary';b.textContent='🔊';b.onclick=()=>speak(w.ru);d.append(left,b);return d.outerHTML}).join('')||'<p class="muted">Aucun mot pour le moment.</p>'}
-function addWord(){const ru=document.getElementById('newRu').value.trim(),fr=document.getElementById('newFr').value.trim();if(!ru||!fr){alert('Ajoute le mot russe et sa traduction.');return}if(!state.vocabulary.some(w=>normalize(w.ru)===normalize(ru)))state.vocabulary.push({ru,fr,learned:false,addedAt:new Date().toISOString()});document.getElementById('newRu').value='';document.getElementById('newFr').value='';persist()}
-function lessonDrill(){state.lessonsDone=Math.max(state.lessonsDone,1);state.xp+=10;state.sessions++;state.lastStudyDate=new Date().toISOString().slice(0,10);persist();show('tutor');state.lastTeacherReply='Mini-leçon : écris « Привет! Меня зовут… » pour te présenter. Ensuite, je te proposerai une réponse.';addBubble('teacher',state.lastTeacherReply)}
-function reviewErrors(){show('tutor');if(!state.errors.length){addBubble('teacher','Tu n’as pas encore d’erreur enregistrée. Fais une conversation ou une mini-leçon pour commencer.');return}const e=state.errors[state.errors.length-1];const msg=`Révision ciblée :\nTa phrase : ${e.input}\nCorrection : ${e.correction}\nRappel : ${e.explanation}\n\nRéécris maintenant la correction sans regarder.`;state.lastTeacherReply=msg;addBubble('teacher',msg)}
-function editGoal(){const g=prompt('Quel est ton objectif en russe ?',state.profile.goal);if(g&&g.trim()){state.profile.goal=g.trim();persist()}}
-function exportMemory(){const data=JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2);const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='russian-ai-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
-function importMemory(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(x.version!==2||!Array.isArray(x.messages)||!Array.isArray(x.vocabulary))throw Error('format');if(!confirm('Remplacer la mémoire actuelle par cette sauvegarde ?'))return;state={...structuredClone(fresh),...x};persist();alert('Sauvegarde restaurée.')}catch(err){alert('Fichier de sauvegarde invalide ou incompatible.')}};reader.readAsText(f);e.target.value=''}
-function clearMemory(){if(!confirm('Effacer définitivement les conversations, mots, erreurs et la progression enregistrés sur cet appareil ? Exporte d’abord une sauvegarde si tu veux les conserver.'))return;localStorage.removeItem(KEY);state=structuredClone(fresh);persist();show('home')}
-refreshUI();if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script></body></html>
+function useExample(){
+const el = document.getElementById('message');
+el.value = 'Привет! Меня зовут Jérémie.';
+el.focus();
+}
+
+document.getElementById('message').addEventListener('keydown',e=>{
+if(e.key==='Enter' && !e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+
+/* VOCABULAIRE */
+
+function renderVocab(){
+const c = document.getElementById('vocabList');
+if(!c) return;
+
+c.innerHTML = '';
+
+if(!state.vocabulary.length){
+c.textContent = 'Aucun mot pour le moment.';
+return;
+}
+
+state.vocabulary.forEach(w=>{
+const d = document.createElement('div');
+d.className = 'wordrow';
+
+const left = document.createElement('div');
+const strong = document.createElement('strong');
+strong.textContent = w.ru;
+
+const fr = document.createElement('div');
+fr.className = 'muted';
+fr.textContent = w.fr;
+
+left.append(strong,fr);
+
+const b = document.createElement('button');
+b.className = 'secondary';
+b.textContent = '🔊';
+b.onclick = ()=>speak(w.ru);
+
+d.append(left,b);
+c.append(d);
+});
+}
+
+function addWord(){
+const ru = document.getElementById('newRu').value.trim();
+const fr = document.getElementById('newFr').value.trim();
+
+if(!ru || !fr){
+alert('Ajoute le mot russe et sa traduction.');
+return;
+}
+
+if(!state.vocabulary.some(w=>normalize(w.ru)===normalize(ru))){
+state.vocabulary.push({ru,fr,learned:false,addedAt:new Date().toISOString()});
+}
+
+document.getElementById('newRu').value = '';
+document.getElementById('newFr').value = '';
+persist();
+}
+
+/* LEÇONS ET RÉVISIONS */
+
+function lessonDrill(){
+state.lessonsDone = Math.max(state.lessonsDone,1);
+state.xp += 10;
+state.sessions++;
+state.lastStudyDate = new Date().toISOString().slice(0,10);
+persist();
+
+show('tutor');
+
+state.lastTeacherReply = 'Mini-leçon : écris « Привет! Меня зовут… » pour te présenter. Ensuite, je te proposerai une réponse.';
+addBubble('teacher',state.lastTeacherReply);
+}
+
+function reviewErrors(){
+show('tutor');
+
+if(!state.errors.length){
+const msg = 'Tu n’as pas encore d’erreur enregistrée. Fais une conversation ou une mini-leçon pour commencer.';
+state.lastTeacherReply = msg;
+addBubble('teacher',msg);
+return;
+}
+
+const e = state.errors[state.errors.length-1];
+
+const msg = `Révision ciblée :\nTa phrase : ${e.input}\nCorrection : ${e.correction}\nRappel : ${e.explanation}\n\nRéécris maintenant la correction sans regarder.`;
+
+state.lastTeacherReply = msg;
+addBubble('teacher',msg);
+}
+
+/* PROFIL ET SAUVEGARDE */
+
+function editGoal(){
+const g = prompt('Quel est ton objectif en russe ?',state.profile.goal);
+
+if(g && g.trim()){
+state.profile.goal = g.trim();
+persist();
+}
+}
+
+function exportMemory(){
+const data = JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2);
+const blob = new Blob([data],{type:'application/json'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+
+a.href = url;
+a.download = 'russian-ai-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function importMemory(e){
+const f = e.target.files[0];
+if(!f) return;
+
+const reader = new FileReader();
+
+reader.onload = ()=>{
+try{
+const x = JSON.parse(reader.result);
+
+if(x.version!==2 || !Array.isArray(x.messages) || !Array.isArray(x.vocabulary)){
+throw new Error('format');
+}
+
+if(!confirm('Remplacer la mémoire actuelle par cette sauvegarde ?')) return;
+
+state = {
+...cloneFresh(),
+...x,
+profile:{...fresh.profile,...x.profile}
+};
+
+persist();
+alert('Sauvegarde restaurée.');
+
+}catch(err){
+alert('Fichier de sauvegarde invalide ou incompatible.');
+}
+};
+
+reader.readAsText(f);
+e.target.value = '';
+}
+
+function clearMemory(){
+if(!confirm('Effacer définitivement les conversations, mots, erreurs et la progression enregistrés sur cet appareil ? Exporte d’abord une sauvegarde si tu veux les conserver.')) return;
+
+localStorage.removeItem(KEY);
+state = cloneFresh();
+persist();
+show('home');
+}
+
+/* DÉMARRAGE */
+
+refreshUI();
+
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js').catch(err=>{
+console.warn('Service worker non enregistré :',err);
+});
+});
+}
+</script>
+</body>
+</html>
