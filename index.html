@@ -112,7 +112,25 @@ if(!reply&&/(спасибо|пожалуйста|до свидания)/.test(t)
 if(!reply&&/[а-яё]/i.test(input))reply='J’ai bien reçu ta phrase en russe. Dans cette version gratuite, je peux corriger certaines erreurs et te guider avec les exercices intégrés, mais je ne dispose pas encore d’un modèle d’IA génératif capable d’analyser librement toutes les phrases.\n\nEssaie une phrase de présentation : « Привет! Меня зовут… ».';
 if(!reply)reply='D’accord. Je peux t’aider à apprendre le russe pas à pas. Essaie de me répondre en russe, même avec une phrase très courte : « Привет », « Спасибо » ou « Меня зовут… ». Je garderai tes messages dans ton historique.';
 if(error){state.errors.push(error);if(state.errors.length>300)state.errors=state.errors.slice(-300)}return reply}
-function sendMessage(){const el=document.getElementById('message');const text=el.value.trim();if(!text)return;el.value='';addBubble('user',text);const reply=teacherReply(text);state.lastTeacherReply=reply;addBubble('teacher',reply);state.xp+=1;persist();}
+
+function sendMessage(){
+  const el = document.getElementById('message');
+  const text = el.value.trim();
+  if (!text) return;
+
+  el.value = '';
+  addBubble('user', text);
+
+  const reply = teacherReply(text);
+  state.lastTeacherReply = reply;
+
+  addBubble('teacher', reply);
+  state.xp += 1;
+  persist();
+
+  speak(reply);
+}
+
 document.getElementById('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
 function renderVocab(){const c=document.getElementById('vocabList');if(!c)return;c.innerHTML=state.vocabulary.map((w,i)=>{const d=document.createElement('div');d.className='wordrow';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.ru;const fr=document.createElement('div');fr.className='muted';fr.textContent=w.fr;left.append(strong,fr);const b=document.createElement('button');b.className='secondary';b.textContent='🔊';b.onclick=()=>speak(w.ru);d.append(left,b);return d.outerHTML}).join('')||'<p class="muted">Aucun mot pour le moment.</p>'}
 function addWord(){const ru=document.getElementById('newRu').value.trim(),fr=document.getElementById('newFr').value.trim();if(!ru||!fr){alert('Ajoute le mot russe et sa traduction.');return}if(!state.vocabulary.some(w=>normalize(w.ru)===normalize(ru)))state.vocabulary.push({ru,fr,learned:false,addedAt:new Date().toISOString()});document.getElementById('newRu').value='';document.getElementById('newFr').value='';persist()}
